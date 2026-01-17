@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+package log;
+
+// Lokasi hasil generate code gRPC
+option go_package = "log-engine/internal/collector";
+
+service LogService {
+  // RPC untuk mengirim log tunggal
+  rpc SendLog (LogRequest) returns (LogResponse);
+}
+
+message LogRequest {
+  string service_name = 1;
+  string level = 2;        // INFO, ERROR, FATAL
+  string message = 3;
+  int64 latency_ms = 4;
+  string trace_id = 5;
+  string timestamp = 6;
+}
+
+message LogResponse {
+  bool success = 1;
+  string message = 2;
+}

@@ -1,0 +1,21 @@
+# Go binaries
+main
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+bin/
+
+# Context
+.env
+
+# Next.js
+log-dashboard/node_modules/
+log-dashboard/.next/
+log-dashboard/out/
+log-dashboard/build/
+
+# OS files
+.DS_Store
+Thumbs.db
